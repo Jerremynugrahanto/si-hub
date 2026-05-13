@@ -24,7 +24,7 @@ const portfolioData = {
 
 export function PortfolioDetailPage() {
   const { id } = useParams();
-  const portfolio = portfolioData[id as keyof typeof portfolioData] || portfolioData[1];
+  const portfolio = portfolioData[id as unknown as keyof typeof portfolioData] || portfolioData[1];
 
   return (
     <div className="min-h-screen bg-gray-50 pt-20">

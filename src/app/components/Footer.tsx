@@ -9,12 +9,10 @@ export function Footer() {
           {/* Contact Info */}
           <div>
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 bg-[#751f44] rounded-xl flex items-center justify-center">
-                <span className="text-white font-bold text-xl">SI</span>
-              </div>
+              
               <div>
                 <div className="font-bold text-lg">Sistem Informasi</div>
-                <div className="text-xs text-gray-400">Universitas</div>
+                <div className="text-xs text-gray-400">Universitas Pradita</div>
               </div>
             </div>
             <div className="space-y-3 text-sm text-gray-400">

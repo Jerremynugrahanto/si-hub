@@ -101,21 +101,21 @@ export function ProgramProfilePage() {
               <div className="grid grid-cols-2 gap-6">
                 <div className="bg-gradient-to-br from-red-50 to-red-100 rounded-2xl p-6">
                   <Award className="w-10 h-10 text-[#751f44] mb-3" />
-                  <div className="text-3xl font-extrabold text-gray-900 mb-1">A</div>
+                  <div className="text-3xl font-extrabold text-gray-900 mb-1">Baik</div>
                   <div className="text-sm text-gray-600">Akreditasi</div>
                 </div>
                 <div className="bg-gradient-to-br from-red-50 to-red-100 rounded-2xl p-6">
                   <Users className="w-10 h-10 text-[#751f44] mb-3" />
-                  <div className="text-3xl font-extrabold text-gray-900 mb-1">500+</div>
+                  <div className="text-3xl font-extrabold text-gray-900 mb-1">100+</div>
                   <div className="text-sm text-gray-600">Mahasiswa Aktif</div>
                 </div>
               </div>
             </div>
             <div className="relative">
               <img
-                src="https://images.unsplash.com/photo-1770827401349-3499200c5e61?w=800"
+                src="src/assets/universitas pradita.jpg"
                 alt="Campus Building"
-                className="rounded-3xl shadow-2xl"
+                className="w-[800px] rounded-3xl shadow-2xl"
               />
             </div>
           </motion.div>

@@ -99,14 +99,7 @@ export function HomePage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: 0.4 }}
-                className="inline-block px-4 py-2 bg-white/20 backdrop-blur-md rounded-full text-white text-sm font-medium mb-6"
-              >
-                🎓 Program Studi Terakreditasi A
-              </motion.div>
+
               <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight">
                 Sistem Informasi
                 <span className="block text-white/90">Showcase Karya &</span>

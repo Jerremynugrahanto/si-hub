@@ -61,11 +61,15 @@ export function LoginPage() {
         >
           {/* Logo/Header */}
         <div className="text-center mb-8">
-          <div className="w-20 h-20 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
-            <span className="text-[#751f44] font-bold text-3xl">SI</span>
+          <div className="w-20 h-20 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg overflow-hidden">
+            <img
+              src="src/assets/logosipradita.jpg"
+              alt="Logo"
+              className="w-full h-full object-contain"
+            />
           </div>
           <h1 className="text-3xl font-extrabold text-white mb-2">Portal Sistem Informasi</h1>
-          <p className="text-white/80">Sistem Informasi - Universitas</p>
+          <p className="text-white/80">Sistem Informasi - Universitas Pradita</p>
         </div>
 
         {/* Login Card */}

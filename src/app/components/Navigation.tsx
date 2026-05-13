@@ -37,13 +37,13 @@ export function Navigation() {
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-12 h-12 bg-[#751f44] rounded-xl flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300">
-              <span className="text-white font-bold text-xl">SI</span>
-            </div>
-            <div className="hidden md:block">
-              <div className="font-bold text-xl text-gray-900">Sistem Informasi</div>
-              <div className="text-xs text-gray-600">Universitas</div>
-            </div>
+            <div className="w-12 h-12 rounded-xl overflow-hidden">
+            <img
+              src="src/assets/logosipradita.jpg"
+              alt="Logo"
+              className="w-full h-full object-cover"
+            />
+          </div>
           </Link>
 
           {/* Desktop Navigation */}
