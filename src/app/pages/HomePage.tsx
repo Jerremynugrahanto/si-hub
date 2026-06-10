@@ -1,47 +1,81 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
+
 import { motion } from 'motion/react';
 import { ChevronRight, Award, Users, BookOpen, Trophy, Calendar, ArrowRight, ExternalLink } from 'lucide-react';
 
 const featuredProjects = [
   {
     id: 1,
-    title: 'E-Commerce Mobile App',
-    student: 'Ahmad Rizki',
-    category: 'UI/UX',
-    image: 'https://images.unsplash.com/photo-1699495592088-f63b5d1b1e83?w=800',
+    title: 'Juara 1 Desain Poster',
+    student: 'Kelly Kirsten Audrey',
+    year: '2020',
+    category: 'Kompetsi',
+    type: 'Desain Poster',
+    image: "/image/portfolio2020.jpg",
     color: 'from-purple-500 to-pink-500',
   },
   {
-    id: 2,
-    title: 'Data Analytics Dashboard',
-    student: 'Siti Nurhaliza',
-    category: 'Data',
-    image: 'https://images.unsplash.com/photo-1640163561331-1b68a6474957?w=800',
+   id: 5,
+    title: 'Peraih Medali Emas, Bidang Matematika',
+    student: 'Greycia Febrina Michelle',
+    year: '2023',
+    category: 'Kompetisi',
+    type: 'Matematika',
+    image: '/image/portfolio2023(2).jpeg',
     color: 'from-blue-500 to-cyan-500',
   },
   {
-    id: 3,
-    title: 'Learning Management System',
-    student: 'Budi Santoso',
-    category: 'Web',
-    image: 'https://images.unsplash.com/photo-1625108867886-e41ad7562605?w=800',
+   id: 7,
+    title: 'Google Student Ambassador (GSA)',
+    student: 'Fauzan Ardian',
+    year: '2025',
+    category: 'Akademik',
+    type: 'Google Student Ambassador',
+    image: '/image/portfolio2025.jpg',
     color: 'from-orange-500 to-red-500',
   },
 ];
 
 const courses = [
-  { id: 1, name: 'Pemrograman Web', lecturer: 'Dr. Andi Wijaya', projects: 45, icon: '💻' },
-  { id: 2, name: 'Data Mining', lecturer: 'Prof. Sri Mulyani', projects: 38, icon: '📊' },
-  { id: 3, name: 'UI/UX Design', lecturer: 'Ir. Bambang Hermanto', projects: 52, icon: '🎨' },
-  { id: 4, name: 'Mobile Programming', lecturer: 'Dr. Dewi Lestari', projects: 41, icon: '📱' },
-  { id: 5, name: 'Database Systems', lecturer: 'Prof. Hadi Santoso', projects: 36, icon: '🗄️' },
+  { id: 1, name: 'Pemrograman Web', lecturer: 'Hendra Mayatopani, S.T.,M.M.SI.', projects: 45, icon: '💻' },
+  { id: 2, name: 'Data Mining', lecturer: 'Rido Dwi Kurniawan S.E., M.Kom', projects: 38, icon: '📊' },
+  { id: 3, name: 'UI/UX Design', lecturer: 'Afifah Trista Ayunda, S.Kom., M.Kom.', projects: 52, icon: '🎨' },
+  { id: 4, name: 'Mobile Programming', lecturer: 'Wahyu Tisno Atmojo., S.Kom., M.Kom.', projects: 41, icon: '📱' },
+  { id: 5, name: 'Database Systems', lecturer: 'Afifah Trista Ayunda, S.Kom., M.Kom.', projects: 36, icon: '🗄️' },
 ];
 
 const achievements = [
-  { title: '1st Place UI/UX Competition', student: 'Tim SI 2024', date: '2024', icon: '🏆' },
-  { title: 'Best Data Science Project', student: 'Maria Kristina', date: '2024', icon: '🥇' },
-  { title: 'Innovation Award', student: 'Kelompok Riset SI', date: '2023', icon: '💡' },
+  {
+   id: 1,
+    title: 'Juara 1 Desain Poster',
+    student: 'Kelly Kirsten Audrey',
+    year: '2020',
+    category: 'Kompetsi',
+    type: 'Desain Poster',
+    image: "/image/portfolio2020.jpg",
+    color: 'from-purple-500 to-pink-500',
+  },
+  {
+    id: 5,
+    title: 'Peraih Medali Emas, Bidang Matematika',
+    student: 'Greycia Febrina Michelle',
+    year: '2023',
+    category: 'Kompetisi',
+    type: 'Matematika',
+    image: '/image/portfolio2023(2).jpeg',
+    color: 'from-blue-500 to-cyan-500',
+  },
+  {
+    id: 7,
+    title: 'Google Student Ambassador (GSA)',
+    student: 'Fauzan Ardian',
+    year: '2025',
+    category: 'Akademik',
+    type: 'Google Student Ambassador',
+    image: '/image/portfolio2025.jpg',
+    color: 'from-orange-500 to-red-500',
+  }
 ];
 
 const infoTabs = [
@@ -85,7 +119,7 @@ export function HomePage() {
         {/* Background Image with Overlay */}
         <div className="absolute inset-0">
           <img
-            src="https://images.unsplash.com/photo-1766297247924-6638d54e7c89?w=1920"
+            src="assets/fotokelas.jpg"
             alt="Students"
             className="w-full h-full object-cover opacity-20"
           />
@@ -358,7 +392,7 @@ export function HomePage() {
             >
               <div className="relative rounded-3xl overflow-hidden shadow-2xl">
                 <img
-                  src="https://images.unsplash.com/photo-1760131556605-7f2e63d00385?w=800"
+                  src="/image/university.jpg"
                   alt="Campus"
                   className="w-full h-full object-cover"
                 />
@@ -371,43 +405,78 @@ export function HomePage() {
       </section>
 
       {/* Achievements */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">
-              Prestasi & Penghargaan
-            </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Bangga dengan pencapaian luar biasa mahasiswa kami
-            </p>
-          </motion.div>
+      {/* Achievements */}
+<section className="py-24 bg-white">
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {achievements.map((achievement, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-gradient-to-br from-[#751f44] to-[#9a2857] rounded-2xl p-8 text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2"
-              >
-                <div className="text-5xl mb-4">{achievement.icon}</div>
-                <h3 className="text-2xl font-bold mb-2">{achievement.title}</h3>
-                <p className="text-white/90 mb-2">{achievement.student}</p>
-                <p className="text-white/70 text-sm">{achievement.date}</p>
-              </motion.div>
-            ))}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6 }}
+      className="text-center mb-16"
+    >
+      <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">
+        Prestasi & Penghargaan
+      </h2>
+
+      <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+        Dokumentasi sertifikat dan pencapaian terbaik mahasiswa Program Studi Sistem Informasi
+      </p>
+    </motion.div>
+
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {achievements.map((achievement, index) => (
+        <motion.div
+          key={achievement.id}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: index * 0.1 }}
+        >
+          <div className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
+
+            <div className="relative h-64 overflow-hidden">
+              <img
+                src={achievement.image}
+                alt={achievement.title}
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+              />
+
+              <div className="absolute top-4 right-4">
+                <span className="px-4 py-1.5 bg-white/95 backdrop-blur-sm rounded-full text-xs font-bold text-gray-900">
+                  {achievement.category}
+                </span>
+              </div>
+            </div>
+
+            <div className="p-6">
+              <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-[#751f44] transition-colors">
+                {achievement.title}
+              </h3>
+
+              <p className="text-gray-600 text-sm mb-2">
+                oleh {achievement.student}
+              </p>
+
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-gray-500">
+                  {achievement.year}
+                </span>
+
+                <span className="text-[#751f44] font-medium text-sm">
+                  {achievement.type}
+                </span>
+              </div>
+            </div>
+
           </div>
-        </div>
-      </section>
+        </motion.div>
+      ))}
+    </div>
 
+  </div>
+</section>
       {/* Information Section */}
       <section className="py-24 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

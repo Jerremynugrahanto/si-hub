@@ -200,7 +200,9 @@ export function CourseDetailPage() {
   const { id } = useParams();
   const [activeTab, setActiveTab] = useState('description');
 
-  const course = courseData[id as keyof typeof courseData] || courseData[1];
+  const courseId = Number(id) as keyof typeof courseData;
+
+  const course = courseData[courseId] || courseData[1];
 
   const tabs = [
     { id: 'description', label: 'Tentang Mata Kuliah', icon: BookOpen },

@@ -6,24 +6,24 @@ const competitionsData = [
   {
     id: 1,
     title: 'Hackathon Nasional 2026',
-    organizer: 'Kementerian Kominfo',
+    organizer: 'Bank Indonesia',
     deadline: '2026-05-15',
     category: 'Programming',
     location: 'Jakarta',
-    prize: 'Rp 50.000.000',
+    prize: 'Rp 1,4 Miliar',
     description: 'Kompetisi pengembangan aplikasi berbasis AI untuk solusi smart city',
-    link: '#'
+    link: 'https://www.pidi.id/'
   },
   {
     id: 2,
-    title: 'UI/UX Design Challenge',
-    organizer: 'Google Developer Student Clubs',
+    title: 'Lomba Desain UI/UX 2025',
+    organizer: ' Dies Natalis HMIF UNMA',
     deadline: '2026-05-20',
     category: 'Design',
     location: 'Online',
     prize: 'Rp 25.000.000',
     description: 'Lomba desain interface aplikasi mobile untuk pendidikan',
-    link: '#'
+    link: 'https://www.infolombait.com/2025/02/uiux-design-competition-2025.html'
   },
   {
     id: 3,

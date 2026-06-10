@@ -167,7 +167,11 @@ const projectsData = {
 
 export function ProjectDetailPage() {
   const { id } = useParams();
-  const project = projectsData[id as keyof typeof projectsData] || projectsData[1];
+ const projectId = Number(id);
+
+const project =
+  projectsData[projectId as keyof typeof projectsData] ||
+  projectsData[1];
 
   return (
     <div className="min-h-screen bg-gray-50 pt-20">

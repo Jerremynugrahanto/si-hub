@@ -378,7 +378,6 @@ export function AdminInfoManagement() {
 
       {filteredPosts.length === 0 && (
         <div className="bg-white rounded-2xl shadow-md p-12 text-center">
-          <Info className="w-16 h-16 text-gray-300 mx-auto mb-4" />
           <h3 className="text-xl font-bold text-gray-900 mb-2">No posts found</h3>
           <p className="text-gray-600">Add your first info post to get started</p>
         </div>

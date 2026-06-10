@@ -7,10 +7,10 @@ export function StudentDashboard() {
   const { user } = useAuth();
 
   const stats = [
-    { label: 'Courses', value: '5', icon: BookOpen, color: 'from-blue-500 to-blue-600', path: '/student/courses' },
+    { label: 'Mata Kuliah', value: '5', icon: BookOpen, color: 'from-blue-500 to-blue-600', path: '/student/courses' },
     { label: 'Portfolio', value: '12', icon: FolderOpen, color: 'from-purple-500 to-purple-600', path: '/student/portfolio' },
-    { label: 'Achievements', value: '5', icon: Award, color: 'from-yellow-500 to-orange-500', path: '/student/achievements' },
-    { label: 'Thesis', value: '1', icon: FileText, color: 'from-green-500 to-green-600', path: '/student/thesis' },
+    { label: 'Penghargaan', value: '5', icon: Award, color: 'from-yellow-500 to-orange-500', path: '/student/achievements' },
+    { label: 'Karya Ilmiah', value: '1', icon: FileText, color: 'from-green-500 to-green-600', path: '/student/thesis' },
   ];
 
   const recentActivities = [
@@ -29,8 +29,8 @@ export function StudentDashboard() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <h1 className="text-3xl font-extrabold mb-2">Welcome back, {user?.name}!</h1>
-          <p className="text-white/90">Manage your academic projects, portfolio, and achievements</p>
+          <h1 className="text-3xl font-extrabold mb-2">Selamat datang, {user?.name}!</h1>
+          <p className="text-white/90">unggah portfolio Anda dan kelola proyek akademik Anda</p> 
         </motion.div>
       </div>
 
@@ -55,64 +55,6 @@ export function StudentDashboard() {
             </Link>
           );
         })}
-      </div>
-
-      {/* Quick Actions */}
-      <div className="bg-white rounded-2xl shadow-md p-8">
-        <h2 className="text-2xl font-extrabold text-gray-900 mb-6">Quick Actions</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Link
-            to="/student/courses"
-            className="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-xl hover:border-[#751f44] hover:bg-[#751f44]/5 transition-all duration-300 group"
-          >
-            <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center group-hover:bg-blue-200 transition-colors duration-300">
-              <BookOpen className="w-5 h-5 text-blue-600" />
-            </div>
-            <div>
-              <p className="font-bold text-gray-900">My Courses</p>
-              <p className="text-xs text-gray-500">View & add projects</p>
-            </div>
-          </Link>
-
-          <Link
-            to="/student/portfolio?action=add"
-            className="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-xl hover:border-[#751f44] hover:bg-[#751f44]/5 transition-all duration-300 group"
-          >
-            <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center group-hover:bg-purple-200 transition-colors duration-300">
-              <FolderOpen className="w-5 h-5 text-purple-600" />
-            </div>
-            <div>
-              <p className="font-bold text-gray-900">Add Portfolio</p>
-              <p className="text-xs text-gray-500">Showcase work</p>
-            </div>
-          </Link>
-
-          <Link
-            to="/student/achievements?action=add"
-            className="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-xl hover:border-[#751f44] hover:bg-[#751f44]/5 transition-all duration-300 group"
-          >
-            <div className="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center group-hover:bg-yellow-200 transition-colors duration-300">
-              <Award className="w-5 h-5 text-yellow-600" />
-            </div>
-            <div>
-              <p className="font-bold text-gray-900">Add Achievement</p>
-              <p className="text-xs text-gray-500">Awards & certs</p>
-            </div>
-          </Link>
-
-          <Link
-            to="/student/thesis"
-            className="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-xl hover:border-[#751f44] hover:bg-[#751f44]/5 transition-all duration-300 group"
-          >
-            <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center group-hover:bg-green-200 transition-colors duration-300">
-              <FileText className="w-5 h-5 text-green-600" />
-            </div>
-            <div>
-              <p className="font-bold text-gray-900">Update Thesis</p>
-              <p className="text-xs text-gray-500">Final project</p>
-            </div>
-          </Link>
-        </div>
       </div>
 
       {/* Recent Activities */}

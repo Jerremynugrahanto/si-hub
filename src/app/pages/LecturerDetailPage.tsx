@@ -1,15 +1,21 @@
 import { useParams, Link } from 'react-router';
 import { motion } from 'motion/react';
 import { ArrowLeft, Mail, Phone, MapPin, Award, BookOpen, Users, Calendar, ExternalLink, FileText } from 'lucide-react';
+import pakWahyu from '../../assets/lecturer/pakwahyu.png';
+import pakHendra from '../../assets/lecturer/pakhendra.png';
+import buAfifah from '../../assets/lecturer/buafifah.png';
+import pakGufron from '../../assets/lecturer/pakgufron.png';
+import pakMasri from '../../assets/lecturer/pakmasri.png';
+import pakRido from '../../assets/lecturer/pakrido.png';
 
 const lecturersData = {
   1: {
     id: 1,
-    name: 'Dr. Andi Wijaya',
+    name: 'Wahyu Tisno Atmojo., S.Kom., M.Kom.',
     title: 'Ketua Program Studi',
-    expertise: 'Web Development, Software Engineering',
-    image: 'https://images.unsplash.com/photo-1576558656222-ba66febe3dec?w=800',
-    email: 'andi.wijaya@university.ac.id',
+    expertise: 'Web Development, Software Engineering, Mobile Development',
+    image: pakWahyu,
+    email: 'wahyu.tisno@pradita.ac.id',
     phone: '+62 812-3456-7890',
     office: 'Gedung Informatika Lt. 3, Ruang 301',
     education: [
@@ -47,11 +53,11 @@ const lecturersData = {
   },
   2: {
     id: 2,
-    name: 'Prof. Sri Mulyani',
+    name: 'Hendra Mayatopani, S.T.,M.M.SI.',
     title: 'Dosen Senior',
     expertise: 'Data Mining, Machine Learning',
-    image: 'https://images.unsplash.com/photo-1769636929388-99eff95d3bf1?w=800',
-    email: 'sri.mulyani@university.ac.id',
+    image: pakHendra,
+    email: 'hendra.mayatopani@pradita.ac.id',
     phone: '+62 813-4567-8901',
     office: 'Gedung Informatika Lt. 3, Ruang 305',
     education: [
@@ -90,11 +96,11 @@ const lecturersData = {
   },
   3: {
     id: 3,
-    name: 'Ir. Bambang Hermanto',
+    name: 'Afifah Trista Ayunda, S.Kom., M.Kom.',
     title: 'Dosen',
     expertise: 'UI/UX Design, Human-Computer Interaction',
-    image: 'https://images.unsplash.com/photo-1762522926157-bcc04bf0b10a?w=800',
-    email: 'bambang.h@university.ac.id',
+    image: buAfifah,
+    email: 'afifah.trista@pradita.ac.id',
     phone: '+62 814-5678-9012',
     office: 'Gedung Informatika Lt. 2, Ruang 205',
     education: [
@@ -131,11 +137,11 @@ const lecturersData = {
   },
   4: {
     id: 4,
-    name: 'Dr. Dewi Lestari',
+    name: 'Gufron S. Pd., MHSc., Phd.',
     title: 'Dosen',
     expertise: 'Mobile Development, Cloud Computing',
-    image: 'https://images.unsplash.com/photo-1655249493799-9cee4fe983bb?w=800',
-    email: 'dewi.lestari@university.ac.id',
+    image: pakGufron,
+    email: 'gufron.raihan.pradita.ac.id',
     phone: '+62 815-6789-0123',
     office: 'Gedung Informatika Lt. 2, Ruang 210',
     education: [
@@ -173,11 +179,11 @@ const lecturersData = {
   },
   5: {
     id: 5,
-    name: 'Prof. Hadi Santoso',
+    name: 'Muh. Masri Sari, S.Pd., M.Pd.',
     title: 'Dosen Senior',
     expertise: 'Database Systems, Information Systems',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800',
-    email: 'hadi.santoso@university.ac.id',
+    image: pakMasri,
+    email: 'muh.masri@pradita.ac.id',
     phone: '+62 816-7890-1234',
     office: 'Gedung Informatika Lt. 3, Ruang 308',
     education: [
@@ -216,11 +222,11 @@ const lecturersData = {
   },
   6: {
     id: 6,
-    name: 'Dr. Budi Raharjo',
+    name: 'Rido Dwi Kurniawan S.E., M.Kom',
     title: 'Dosen',
     expertise: 'Machine Learning, Artificial Intelligence',
-    image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800',
-    email: 'budi.raharjo@university.ac.id',
+    image: pakRido,
+    email: 'rido.dwi@pradita.ac.id',
     phone: '+62 817-8901-2345',
     office: 'Gedung Informatika Lt. 2, Ruang 208',
     education: [
@@ -261,7 +267,9 @@ const lecturersData = {
 
 export function LecturerDetailPage() {
   const { id } = useParams();
-  const lecturer = lecturersData[id as keyof typeof lecturersData] || lecturersData[1];
+  const lecturerId = Number(id) as keyof typeof lecturersData;
+
+  const lecturer = lecturersData[lecturerId] || lecturersData[1];
 
   return (
     <div className="min-h-screen bg-gray-50 pt-20">

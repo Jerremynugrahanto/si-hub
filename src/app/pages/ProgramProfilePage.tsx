@@ -1,55 +1,57 @@
 import { motion } from 'motion/react';
 import { Award, Users, Target, Eye, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router';
+import pakWahyu from '../../assets/lecturer/pakwahyu.png';
+import pakHendra from '../../assets/lecturer/pakhendra.png';
+import buAfifah from '../../assets/lecturer/buafifah.png';
+import pakGufron from '../../assets/lecturer/pakgufron.png';
+import pakMasri from '../../assets/lecturer/pakmasri.png';
+import pakRido from '../../assets/lecturer/pakrido.png';
+
 
 const lecturers = [
   {
     id: 1,
-    name: 'Dr. Andi Wijaya',
+    name: 'Wahyu Tisno Atmojo., S.Kom., M.Kom',
     title: 'Ketua Program Studi',
     expertise: 'Web Development, Software Engineering',
-    image: 'https://images.unsplash.com/photo-1576558656222-ba66febe3dec?w=400',
-    email: 'andi.wijaya@university.ac.id',
+    image: pakWahyu, 
   },
   {
     id: 2,
-    name: 'Prof. Sri Mulyani',
-    title: 'Dosen Senior',
-    expertise: 'Data Mining, Machine Learning',
-    image: 'https://images.unsplash.com/photo-1769636929388-99eff95d3bf1?w=400',
-    email: 'sri.mulyani@university.ac.id',
+    name: 'Hendra Mayatopani, S.T.,M.M.SI.',
+    title: 'Dosen pengampu',
+    expertise: 'Pemrograman Web, Machine Learning',
+    image: pakHendra,
   },
   {
     id: 3,
-    name: 'Ir. Bambang Hermanto',
-    title: 'Dosen',
+    name: 'Afifah Trista Ayunda, S.Kom., M.Kom',
+    title: 'Dosen pengampu',
     expertise: 'UI/UX Design, Human-Computer Interaction',
-    image: 'https://images.unsplash.com/photo-1762522926157-bcc04bf0b10a?w=400',
-    email: 'bambang.h@university.ac.id',
+    image: buAfifah,
   },
   {
     id: 4,
-    name: 'Dr. Dewi Lestari',
-    title: 'Dosen',
-    expertise: 'Mobile Development, Cloud Computing',
-    image: 'https://images.unsplash.com/photo-1655249493799-9cee4fe983bb?w=400',
-    email: 'dewi.lestari@university.ac.id',
+    name: 'Gufron S. Pd., MHSc., PhD',
+    title: 'Dosen pengampu',
+    expertise: 'kewirausahaan', 
+    image: pakGufron,
+   
   },
   {
     id: 5,
-    name: 'Prof. Hadi Santoso',
-    title: 'Dosen Senior',
-    expertise: 'Database Systems, Information Systems',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400',
-    email: 'hadi.santoso@university.ac.id',
+    name: 'Muh. Masri Sari, S.Pd., M.Pd.',
+    title: 'Dosen pengampu',
+    expertise: 'Statistika Bisnis, Matematika Dasar',
+    image: pakMasri,
   },
   {
     id: 6,
-    name: 'Dr. Budi Raharjo',
-    title: 'Dosen',
-    expertise: 'Machine Learning, Artificial Intelligence',
-    image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400',
-    email: 'budi.raharjo@university.ac.id',
+    name: 'Rido Dwi Kurniawan S.E., M.Kom',
+    title: 'Dosen pengampu',
+    expertise: 'Layanan Berbasis Internet, Data mining',
+    image: pakRido,
   },
 ];
 
@@ -113,7 +115,7 @@ export function ProgramProfilePage() {
             </div>
             <div className="relative">
               <img
-                src="src/assets/universitas pradita.jpg"
+                src='src/assets/universitaspradita.jpg'
                 alt="Campus Building"
                 className="w-[800px] rounded-3xl shadow-2xl"
               />

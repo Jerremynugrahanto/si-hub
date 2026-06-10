@@ -146,32 +146,7 @@ export function LoginPage() {
               )}
             </button>
           </form>
-
-          {/* Demo Credentials */}
-          <div className="mt-6 space-y-3">
-            <div className="p-4 bg-blue-50 border border-blue-200 rounded-xl">
-              <p className="text-sm text-blue-800 font-medium mb-2">👨‍🎓 Student Account:</p>
-              <p className="text-xs text-blue-700">Email: student@university.ac.id</p>
-              <p className="text-xs text-blue-700">Password: student123</p>
-            </div>
-            <div className="p-4 bg-green-50 border border-green-200 rounded-xl">
-              <p className="text-sm text-green-800 font-medium mb-2">👨‍🏫 Lecturer Account:</p>
-              <p className="text-xs text-green-700">Email: lecturer@university.ac.id</p>
-              <p className="text-xs text-green-700">Password: lecturer123</p>
-            </div>
-            <div className="p-4 bg-purple-50 border border-purple-200 rounded-xl">
-              <p className="text-sm text-purple-800 font-medium mb-2">👨‍💼 Admin/Kaprodi Account:</p>
-              <p className="text-xs text-purple-700">Email: admin@university.ac.id</p>
-              <p className="text-xs text-purple-700">Password: admin123</p>
-            </div>
-            <div className="p-4 bg-pink-50 border border-pink-200 rounded-xl">
-              <p className="text-sm text-pink-800 font-medium mb-2">🔐 Super Admin Account:</p>
-              <p className="text-xs text-pink-700">Email: superadmin@university.ac.id</p>
-              <p className="text-xs text-pink-700">Password: superadmin123</p>
-            </div>
           </div>
-        </div>
-
         {/* Footer */}
         <p className="text-center text-white/60 text-sm mt-6">
           © 2026 Program Studi Sistem Informasi

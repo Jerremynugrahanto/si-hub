@@ -28,56 +28,83 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const login = async (email: string, password: string): Promise<boolean> => {
-    // Demo authentication - replace with real API call
-    if (email === 'student@university.ac.id' && password === 'student123') {
+  const login = async (
+  email: string,
+  password: string
+): Promise<boolean> => {
+
+  // SUPERADMIN DUMMY
+  if (
+    email === 'superadmin@university.ac.id' &&
+    password === 'superadmin123'
+  ) {
+
+    const userData: User = {
+      id: '0',
+      name: 'Super Admin',
+      email: email,
+      role: 'superadmin'
+    };
+
+    setUser(userData);
+
+    localStorage.setItem(
+      'user',
+      JSON.stringify(userData)
+    );
+
+    return true;
+  }
+
+  // LOGIN DATABASE
+  try {
+
+    const response = await fetch(
+      'http://localhost:5000/api/login',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type':
+            'application/json'
+        },
+        body: JSON.stringify({
+          email,
+          password
+        })
+      }
+    );
+
+    const data =
+      await response.json();
+
+    if (data.success) {
+
       const userData: User = {
-        id: '1',
-        name: 'Ahmad Rizki',
-        email: 'student@university.ac.id',
-        nim: '2021001',
-        role: 'student'
+        id: data.user.id.toString(),
+        name: data.user.nama,
+        email: data.user.email,
+        role: data.user.role
       };
+
       setUser(userData);
-      localStorage.setItem('user', JSON.stringify(userData));
-      return true;
-    } else if (email === 'lecturer@university.ac.id' && password === 'lecturer123') {
-      const userData: User = {
-        id: '2',
-        name: 'Dr. Andi Wijaya',
-        email: 'lecturer@university.ac.id',
-        nip: '198501012010121001',
-        role: 'lecturer'
-      };
-      setUser(userData);
-      localStorage.setItem('user', JSON.stringify(userData));
-      return true;
-    } else if (email === 'admin@university.ac.id' && password === 'admin123') {
-      const userData: User = {
-        id: '3',
-        name: 'Prof. Dr. Budi Santoso',
-        email: 'admin@university.ac.id',
-        nip: '197801011999031001',
-        role: 'admin'
-      };
-      setUser(userData);
-      localStorage.setItem('user', JSON.stringify(userData));
-      return true;
-    } else if (email === 'superadmin@university.ac.id' && password === 'superadmin123') {
-      const userData: User = {
-        id: '4',
-        name: 'Dr. Ir. Soekarno Hatta',
-        email: 'superadmin@university.ac.id',
-        nip: '196501011990031001',
-        role: 'superadmin'
-      };
-      setUser(userData);
-      localStorage.setItem('user', JSON.stringify(userData));
+
+      localStorage.setItem(
+        'user',
+        JSON.stringify(userData)
+      );
+
       return true;
     }
-    return false;
-  };
 
+    return false;
+
+  } catch (error) {
+
+    console.error(error);
+
+    return false;
+  }
+};
   const logout = () => {
     setUser(null);
     localStorage.removeItem('user');

@@ -33,6 +33,7 @@ import { SuperAdminHomepageManagement } from "./pages/superadmin/SuperAdminHomep
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { AppContent } from "./AppContent";
 import { NotFound } from "./pages/NotFound";
+import { RecentActivity } from "./pages/admin/AdminRecentActivity";
 
 export const router = createBrowserRouter([
   {
@@ -99,6 +100,7 @@ export const router = createBrowserRouter([
           { path: "info-management", Component: AdminInfoManagement },
           { path: "course-management", Component: AdminCourseManagement },
           { path: "portfolio-review", Component: AdminPortfolioReview },
+          { path: "recent-activity", Component: RecentActivity },
         ],
       },
       {

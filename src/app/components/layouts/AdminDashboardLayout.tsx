@@ -15,6 +15,7 @@ const menuItems = [
   { path: '/admin/info-management', label: 'Info Management', icon: Info },
   { path: '/admin/course-management', label: 'Course Management', icon: BookOpen },
   { path: '/admin/portfolio-review', label: 'Portfolio Review', icon: Briefcase },
+  { path: '/admin/recent-activity', label: 'Recent Activity', icon: Info },
 ];
 
 export function AdminDashboardLayout() {

@@ -10,7 +10,6 @@ interface Portfolio {
   description: string;
   technologies: string[];
   image: string;
-  demoUrl?: string;
   githubUrl?: string;
   createdAt: string;
 }
@@ -25,20 +24,34 @@ export function StudentPortfolio() {
       description: 'Modern banking app interface with clean design',
       technologies: ['Figma', 'Adobe XD'],
       image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600',
-      demoUrl: '#',
+      githubUrl: '#',
       createdAt: '2024-04-15'
     }
   ]);
 
   const [formData, setFormData] = useState({
-    title: '',
-    category: '',
-    description: '',
-    technologies: '',
-    image: '',
-    demoUrl: '',
-    githubUrl: ''
-  });
+  title: '',
+  category: '',
+  description: '',
+  technologies: '',
+  image: '',
+  githubUrl: ''
+});
+
+const handleImageUpload = (
+  e: React.ChangeEvent<HTMLInputElement>
+) => {
+  const file = e.target.files?.[0];
+
+  if (file) {
+    const imageUrl = URL.createObjectURL(file);
+
+    setFormData({
+      ...formData,
+      image: imageUrl
+    });
+  }
+};
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -51,7 +64,7 @@ export function StudentPortfolio() {
     };
 
     setPortfolios([newPortfolio, ...portfolios]);
-    setFormData({ title: '', category: '', description: '', technologies: '', image: '', demoUrl: '', githubUrl: '' });
+    setFormData({ title: '', category: '', description: '', technologies: '', image: '', githubUrl: '' });
     setShowForm(false);
     toast.success('Portfolio berhasil ditambahkan!');
   };
@@ -61,14 +74,14 @@ export function StudentPortfolio() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-extrabold text-gray-900">Portfolio</h1>
-          <p className="text-gray-600 mt-1">Showcase your best work and projects</p>
+          <p className="text-gray-600 mt-1">Tampilkan pekerjaan terbaik Anda</p>
         </div>
         <button
           onClick={() => setShowForm(!showForm)}
           className="flex items-center gap-2 px-6 py-3 bg-[#751f44] text-white rounded-xl font-bold hover:bg-[#5a1734] transition-colors duration-300"
         >
           {showForm ? <X className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
-          {showForm ? 'Cancel' : 'Add Portfolio'}
+          {showForm ? 'Batal' : 'Tambah Portfolio'}
         </button>
       </div>
 
@@ -78,11 +91,11 @@ export function StudentPortfolio() {
           animate={{ opacity: 1, y: 0 }}
           className="bg-white rounded-2xl shadow-lg p-8"
         >
-          <h2 className="text-2xl font-extrabold text-gray-900 mb-6">Add New Portfolio</h2>
+          <h2 className="text-2xl font-extrabold text-gray-900 mb-6">Tambah Portfolio Baru</h2>
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Title *</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Nama Projek *</label>
                 <input
                   type="text"
                   value={formData.title}
@@ -92,7 +105,7 @@ export function StudentPortfolio() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Category *</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Kategori *</label>
                 <input
                   type="text"
                   value={formData.category}
@@ -105,7 +118,7 @@ export function StudentPortfolio() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Description *</label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Deskripsi *</label>
               <textarea
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
@@ -116,8 +129,9 @@ export function StudentPortfolio() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Technologies *</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Framework *</label> 
                 <input
                   type="text"
                   value={formData.technologies}
@@ -128,24 +142,27 @@ export function StudentPortfolio() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Image URL *</label>
-                <input
-                  type="url"
-                  value={formData.image}
-                  onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#751f44]"
-                  required
-                />
-              </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Demo URL</label>
-                <input
-                  type="url"
-                  value={formData.demoUrl}
-                  onChange={(e) => setFormData({ ...formData, demoUrl: e.target.value })}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#751f44]"
-                />
-              </div>
+  <label className="block text-sm font-medium text-gray-700 mb-2">
+    Upload Gambar Proyek *
+  </label>
+
+  <input
+    type="file"
+    accept="image/png,image/jpeg,image/jpg,image/webp"
+    onChange={handleImageUpload}
+    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#751f44]"
+    required
+  />
+
+  {formData.image && (
+    <img
+      src={formData.image}
+      alt="Preview"
+      className="mt-4 h-40 w-full rounded-xl object-cover border"
+    />
+  )}
+</div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">GitHub URL</label>
                 <input
@@ -161,7 +178,7 @@ export function StudentPortfolio() {
               type="submit"
               className="w-full px-6 py-3 bg-[#751f44] text-white rounded-xl font-bold hover:bg-[#5a1734] transition-colors duration-300"
             >
-              Save Portfolio
+              Simpan Portfolio
             </button>
           </form>
         </motion.div>
@@ -191,12 +208,7 @@ export function StudentPortfolio() {
                 ))}
               </div>
               <div className="flex gap-2">
-                {portfolio.demoUrl && (
-                  <a href={portfolio.demoUrl} className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-[#751f44] text-white rounded-lg hover:bg-[#5a1734] transition-colors duration-300">
-                    <ExternalLink className="w-4 h-4" />
-                    Demo
-                  </a>
-                )}
+
                 {portfolio.githubUrl && (
                   <a href={portfolio.githubUrl} className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors duration-300">
                     <Github className="w-4 h-4" />

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Plus, X, Edit, Trash2, User, GraduationCap, Users as UsersIcon, Shield, UserCog } from 'lucide-react';
 import { toast } from 'sonner';
@@ -8,7 +8,7 @@ interface SystemUser {
   name: string;
   email: string;
   role: 'student' | 'lecturer' | 'admin' | 'superadmin';
-  identifier: string; // NIM or NIP
+  identifier: string;
   createdAt: string;
   status: 'active' | 'inactive';
 }
@@ -18,62 +18,7 @@ export function SuperAdminUserManagement() {
   const [editingUser, setEditingUser] = useState<SystemUser | null>(null);
   const [selectedRole, setSelectedRole] = useState<string>('all');
 
-  const [users, setUsers] = useState<SystemUser[]>([
-    {
-      id: '1',
-      name: 'Ahmad Rizki',
-      email: 'student@university.ac.id',
-      role: 'student',
-      identifier: '2021001',
-      createdAt: '2021-09-01',
-      status: 'active'
-    },
-    {
-      id: '2',
-      name: 'Siti Nurhaliza',
-      email: 'siti@university.ac.id',
-      role: 'student',
-      identifier: '2021015',
-      createdAt: '2021-09-01',
-      status: 'active'
-    },
-    {
-      id: '3',
-      name: 'Dr. Andi Wijaya',
-      email: 'lecturer@university.ac.id',
-      role: 'lecturer',
-      identifier: '198501012010121001',
-      createdAt: '2020-01-15',
-      status: 'active'
-    },
-    {
-      id: '4',
-      name: 'Prof. Sri Mulyani',
-      email: 'sri.mulyani@university.ac.id',
-      role: 'lecturer',
-      identifier: '197801011998022001',
-      createdAt: '2019-03-10',
-      status: 'active'
-    },
-    {
-      id: '5',
-      name: 'Prof. Dr. Budi Santoso',
-      email: 'admin@university.ac.id',
-      role: 'admin',
-      identifier: '197801011999031001',
-      createdAt: '2018-06-20',
-      status: 'active'
-    },
-    {
-      id: '6',
-      name: 'Dr. Ir. Soekarno Hatta',
-      email: 'superadmin@university.ac.id',
-      role: 'superadmin',
-      identifier: '196501011990031001',
-      createdAt: '2017-01-01',
-      status: 'active'
-    },
-  ]);
+  const [users, setUsers] = useState<SystemUser[]>([]);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -83,6 +28,35 @@ export function SuperAdminUserManagement() {
     password: '',
     status: 'active' as 'active' | 'inactive'
   });
+
+const fetchUsers = async () => {
+  try {
+    const response = await fetch(
+      'http://localhost:5000/api/users'
+    );
+
+    const data = await response.json();
+
+    const formattedUsers = data.map((user: any) => ({
+      id: user.id.toString(),
+      name: user.nama,
+      email: user.email,
+      role: user.role,
+      identifier: user.username,
+      createdAt: user.created_at,
+      status: user.status
+    }));
+
+    setUsers(formattedUsers);
+
+  } catch (error) {
+    console.error(error);
+  }
+};
+
+useEffect(() => {
+  fetchUsers();
+}, []);
 
   const roleIcons = {
     student: GraduationCap,
@@ -105,31 +79,89 @@ export function SuperAdminUserManagement() {
     superadmin: 'Super Admin'
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = async (
+  e: React.FormEvent
+) => {
+
+  e.preventDefault();
+
+  try {
 
     if (editingUser) {
-      setUsers(users.map(u => u.id === editingUser.id
-        ? { ...u, name: formData.name, email: formData.email, role: formData.role, identifier: formData.identifier, status: formData.status }
-        : u
-      ));
-      toast.success('User updated successfully!');
+
+      const response = await fetch(
+        `http://localhost:5000/api/users/${editingUser.id}`,
+        {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            nama: formData.name,
+            username: formData.identifier,
+            email: formData.email,
+            role: formData.role,
+            status: formData.status
+          })
+        }
+      );
+
+      const data = await response.json();
+
+      if (data.success) {
+        toast.success(
+          'User berhasil diupdate'
+        );
+
+        fetchUsers();
+        resetForm();
+      }
+
     } else {
-      const newUser: SystemUser = {
-        id: Date.now().toString(),
-        name: formData.name,
-        email: formData.email,
-        role: formData.role,
-        identifier: formData.identifier,
-        createdAt: new Date().toISOString().split('T')[0],
-        status: formData.status
-      };
-      setUsers([...users, newUser]);
-      toast.success('User created successfully!');
+
+      const response = await fetch(
+        'http://localhost:5000/api/users',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            nama: formData.name,
+            username: formData.identifier,
+            email: formData.email,
+            password: formData.password,
+            role: formData.role,
+            status: formData.status
+          })
+        }
+      );
+
+      const data = await response.json();
+
+      if (data.success) {
+
+        toast.success(
+          'User berhasil dibuat'
+        );
+
+        fetchUsers();
+        resetForm();
+      }
+
     }
 
-    resetForm();
-  };
+  } catch (error) {
+
+    console.error(error);
+
+    toast.error(
+      'Gagal menyimpan user'
+    );
+
+  }
+
+};
 
   const handleEdit = (user: SystemUser) => {
     setEditingUser(user);
@@ -144,12 +176,47 @@ export function SuperAdminUserManagement() {
     setShowForm(true);
   };
 
-  const handleDelete = (id: string) => {
-    if (confirm('Are you sure you want to delete this user?')) {
-      setUsers(users.filter(u => u.id !== id));
-      toast.success('User deleted successfully!');
+ const handleDelete = async (
+  id: string
+) => {
+
+  if (
+    !confirm(
+      'Yakin ingin menghapus user ini?'
+    )
+  ) return;
+
+  try {
+
+    const response = await fetch(
+      `http://localhost:5000/api/users/${id}`,
+      {
+        method: 'DELETE'
+      }
+    );
+
+    const data = await response.json();
+
+    if (data.success) {
+
+      toast.success(
+        'User berhasil dihapus'
+      );
+
+      fetchUsers();
     }
-  };
+
+  } catch (error) {
+
+    console.error(error);
+
+    toast.error(
+      'Gagal menghapus user'
+    );
+
+  }
+
+};
 
   const handleToggleStatus = (id: string) => {
     setUsers(users.map(u =>
@@ -178,9 +245,9 @@ export function SuperAdminUserManagement() {
     : users.filter(u => u.role === selectedRole);
 
   const stats = [
-    { label: 'Students', value: users.filter(u => u.role === 'student').length, color: 'bg-blue-100 text-blue-700' },
-    { label: 'Lecturers', value: users.filter(u => u.role === 'lecturer').length, color: 'bg-green-100 text-green-700' },
-    { label: 'Admins', value: users.filter(u => u.role === 'admin').length, color: 'bg-purple-100 text-purple-700' },
+    { label: 'Mahasiswa', value: users.filter(u => u.role === 'student').length, color: 'bg-blue-100 text-blue-700' },
+    { label: 'Dosen', value: users.filter(u => u.role === 'lecturer').length, color: 'bg-green-100 text-green-700' },
+    { label: 'Kaprodi', value: users.filter(u => u.role === 'admin').length, color: 'bg-purple-100 text-purple-700' },
     { label: 'Super Admins', value: users.filter(u => u.role === 'superadmin').length, color: 'bg-[#751f44]/10 text-[#751f44]' },
   ];
 
@@ -189,15 +256,15 @@ export function SuperAdminUserManagement() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-extrabold text-gray-900">User Management</h1>
-          <p className="text-gray-600 mt-1">Manage all system users and roles</p>
+          <h1 className="text-3xl font-extrabold text-gray-900">Manajemen Pengguna</h1>
+          <p className="text-gray-600 mt-1">Kelola semua pengguna dan peran sistem</p>
         </div>
         <button
           onClick={() => setShowForm(!showForm)}
           className="flex items-center gap-2 px-6 py-3 bg-[#751f44] text-white rounded-xl font-bold hover:bg-[#5a1734] transition-colors duration-300"
         >
           {showForm ? <X className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
-          {showForm ? 'Cancel' : 'Add User'}
+          {showForm ? 'Batal' : 'Tambah Pengguna'}
         </button>
       </div>
 
@@ -269,8 +336,8 @@ export function SuperAdminUserManagement() {
                     className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#751f44]"
                     required
                   >
-                    <option value="student">Student</option>
-                    <option value="lecturer">Lecturer</option>
+                    <option value="student">Mahasiswa</option>
+                    <option value="lecturer">Dosen</option>
                     <option value="admin">Admin</option>
                     <option value="superadmin">Super Admin</option>
                   </select>
@@ -326,7 +393,7 @@ export function SuperAdminUserManagement() {
                 type="submit"
                 className="w-full px-6 py-3 bg-[#751f44] text-white rounded-xl font-bold hover:bg-[#5a1734] transition-colors duration-300"
               >
-                {editingUser ? 'Update User' : 'Create User'}
+                {editingUser ? 'Update Pengguna' : 'Buat Pengguna'}
               </button>
             </form>
           </motion.div>

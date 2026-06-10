@@ -79,14 +79,14 @@ export function StudentThesis() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-extrabold text-gray-900">Thesis</h1>
-          <p className="text-gray-600 mt-1">Manage your final project and thesis progress</p>
+          <h1 className="text-3xl font-extrabold text-gray-900">Karya Ilmiah</h1>
+          <p className="text-gray-600 mt-1">Unggah dan kelola karya ilmiah Anda</p>
         </div>
         <button
           onClick={() => setIsEditing(!isEditing)}
           className="px-6 py-3 bg-[#751f44] text-white rounded-xl font-bold hover:bg-[#5a1734] transition-colors duration-300"
         >
-          {isEditing ? 'Cancel' : 'Edit Info'}
+          {isEditing ? 'Batal' : 'Edit Informasi'}
         </button>
       </div>
 
@@ -112,7 +112,7 @@ export function StudentThesis() {
                   type="submit"
                   className="px-6 py-3 bg-white text-[#751f44] rounded-xl font-bold hover:bg-gray-100 transition-colors duration-300"
                 >
-                  Save Changes
+                  Simpan Perubahan
                 </button>
               </form>
             ) : (
@@ -122,12 +122,12 @@ export function StudentThesis() {
                 <div className="flex flex-wrap gap-4 text-sm">
                   <div className="flex items-center gap-2">
                     <User className="w-4 h-4" />
-                    <span>Pembimbing: {thesis.supervisor}</span>
+                    <span>Pembimbing utama: {thesis.supervisor}</span>
                   </div>
                   {thesis.coSupervisor && (
                     <div className="flex items-center gap-2">
                       <User className="w-4 h-4" />
-                      <span>Co-Pembimbing: {thesis.coSupervisor}</span>
+                      <span>Pembimbing kedua: {thesis.coSupervisor}</span>
                     </div>
                   )}
                   <div className="flex items-center gap-2">
@@ -185,12 +185,12 @@ export function StudentThesis() {
                 {chapter.status === 'completed' ? (
                   <span className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4" />
-                    Completed
+                    selesai
                   </span>
                 ) : chapter.status === 'in-progress' ? (
                   <span className="flex items-center gap-2">
                     <AlertCircle className="w-4 h-4" />
-                    In Progress
+                    sedang dikerjakan
                   </span>
                 ) : (
                   'Not Started'

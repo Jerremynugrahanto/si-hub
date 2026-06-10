@@ -40,8 +40,8 @@ export function StudentCourses() {
       projects: [
         {
           id: '1',
-          title: 'E-Commerce Platform',
-          description: 'Full-stack e-commerce platform with payment integration',
+          title: 'Platform E-Commerce berbasasis web',
+          description: 'E-commerce platform dengan fitur pembayaran online',
           tools: ['React', 'Node.js', 'MongoDB'],
           image: 'https://images.unsplash.com/photo-1699495592088-f63b5d1b1e83?w=600',
           grade: 'A',
@@ -153,7 +153,7 @@ export function StudentCourses() {
     ));
     const project = courses.find(c => c.id === courseId)?.projects.find(p => p.id === projectId);
     if (project) {
-      toast.success(project.isPublic ? 'Project disembunyikan dari halaman publik' : 'Project dipublikasikan ke halaman mata kuliah!');
+      toast.success(project.isPublic ? 'Project disembunyikan dari halaman publik' : 'Projek dipublikasikan ke halaman mata kuliah!');
     }
   };
 
@@ -176,8 +176,8 @@ export function StudentCourses() {
           </div>
         ) : (
           <div>
-            <h1 className="text-3xl font-extrabold text-gray-900">My Courses</h1>
-            <p className="text-gray-600 mt-1">Courses you're enrolled in this semester</p>
+            <h1 className="text-3xl font-extrabold text-gray-900">Mata Kuliah</h1> 
+            <p className="text-gray-600 mt-1">Mata kuliah yang Anda ikuti</p> 
           </div>
         )}
 
@@ -187,7 +187,7 @@ export function StudentCourses() {
             className="flex items-center gap-2 px-6 py-3 bg-[#751f44] text-white rounded-xl font-bold hover:bg-[#5a1734] transition-colors duration-300"
           >
             {showProjectForm ? <X className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
-            {showProjectForm ? 'Cancel' : 'Add Project'}
+            {showProjectForm ? 'Cancel' : 'Tambah Projek'} 
           </button>
         )}
       </div>
@@ -244,15 +244,15 @@ export function StudentCourses() {
           >
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div>
-                <p className="text-white/80 text-sm mb-1">Course Code</p>
+                <p className="text-white/80 text-sm mb-1">Kode Mata Kuliah</p>
                 <p className="text-xl font-bold">{selectedCourse.code}</p>
               </div>
               <div>
-                <p className="text-white/80 text-sm mb-1">Credits</p>
+                <p className="text-white/80 text-sm mb-1">SKS</p>
                 <p className="text-xl font-bold">{selectedCourse.credits}</p>
               </div>
               <div>
-                <p className="text-white/80 text-sm mb-1">Total Projects</p>
+                <p className="text-white/80 text-sm mb-1">Total Projek</p>
                 <p className="text-xl font-bold">{selectedCourse.projects.length}</p>
               </div>
             </div>
@@ -267,12 +267,12 @@ export function StudentCourses() {
                 exit={{ opacity: 0, y: -20 }}
                 className="bg-white rounded-2xl shadow-lg p-8"
               >
-                <h2 className="text-2xl font-extrabold text-gray-900 mb-6">Add New Project</h2>
+                <h2 className="text-2xl font-extrabold text-gray-900 mb-6">Tambah Projek Baru</h2>
                 <form onSubmit={handleAddProject} className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Project Title *
+                        Nama Projek *
                       </label>
                       <input
                         type="text"
@@ -286,7 +286,7 @@ export function StudentCourses() {
 
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Tools & Technologies *
+                        Framework yang Digunakan *
                       </label>
                       <input
                         type="text"
@@ -301,7 +301,7 @@ export function StudentCourses() {
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Description *
+                      Deskripsi *
                     </label>
                     <textarea
                       value={projectForm.description}
@@ -315,7 +315,7 @@ export function StudentCourses() {
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Image URL (optional)
+                      Link Github 
                     </label>
                     <input
                       type="url"
@@ -344,7 +344,7 @@ export function StudentCourses() {
                     type="submit"
                     className="w-full px-6 py-3 bg-[#751f44] text-white rounded-xl font-bold hover:bg-[#5a1734] transition-colors duration-300"
                   >
-                    Save Project
+                    Simpan Projek
                   </button>
                 </form>
               </motion.div>
@@ -441,13 +441,13 @@ export function StudentCourses() {
           ) : !showProjectForm && (
             <div className="bg-white rounded-2xl shadow-md p-12 text-center">
               <FileText className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-              <h3 className="text-xl font-bold text-gray-900 mb-2">No projects yet</h3>
-              <p className="text-gray-600 mb-6">Start adding your projects for {selectedCourse.name}</p>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Tidak ada projek</h3>
+              <p className="text-gray-600 mb-6">Mulai dengan mengupload projek pertama Anda di {selectedCourse.name}</p>
               <button
                 onClick={() => setShowProjectForm(true)}
                 className="px-6 py-3 bg-[#751f44] text-white rounded-xl font-bold hover:bg-[#5a1734] transition-colors duration-300"
               >
-                Add Your First Project
+                Upload projek pertama Anda
               </button>
             </div>
           )}
